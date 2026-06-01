@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>割り勘アプリ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💰 割り勘アプリ</h1>
+      <p>簡単に精算できます</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="events">イベント一覧</button>
+      <button class="tab" data-tab="detail">詳細精算</button>
+    </div>
+
+    <!-- イベント一覧 -->
+    <div id="panel-events" class="panel active">
+      <button type="button" class="btn-primary" id="btn-create-event">＋ 新しいイベントを作成</button>
+      <div id="event-list" class="event-list"></div>
+      <p id="event-list-empty" class="chart-empty hidden">イベントがありません</p>
+    </div>
+
+    <!-- 詳細精算 -->
+    <div id="panel-detail" class="panel">
+      <div class="detail-toolbar readonly-only">
+        <button type="button" class="btn-back" id="btn-back-to-list">← 一覧に戻る</button>
+        <button type="button" class="btn-secondary btn-secondary--compact" id="btn-edit-event">編集する</button>
+      </div>
+
+      <div class="card" id="event-info-card">
+        <div class="card-title">イベント情報</div>
+        <div class="input-group">
+          <label for="event-name">イベント名</label>
+          <input type="text" id="event-name" placeholder="例：箱根旅行">
+          <p class="field-hint">記録開始時に日付が自動入力されます。自由に変更できます。</p>
+        </div>
+        <div class="input-group">
+          <label for="event-date">イベント日</label>
+          <input type="date" id="event-date">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">参加者</div>
+        <div class="members-list" id="members-list"></div>
+        <button class="btn-add-member edit-only" id="btn-add-member">＋ 参加者を追加</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">支払い項目</div>
+        <div id="expenses-list"></div>
+        <button class="btn-add-member edit-only" id="btn-add-expense">＋ 項目を追加</button>
+        <div class="total-bar">
+          <span>合計</span>
+          <strong id="expenses-total">¥0</strong>
+        </div>
+      </div>
+
+      <div class="card" id="balance-chart-card">
+        <div class="card-title">収支バランス（精算後）</div>
+        <p class="chart-hint">割り勘後の最終収支です。受け取りが多い人は次の会計で支払う、支払いが多い人は次は控えると負担が分散されます。</p>
+        <div id="balance-chart" class="balance-chart"></div>
+        <p id="balance-chart-empty" class="chart-empty">金額を入力するとグラフが表示されます</p>
+        <p id="balance-chart-tip" class="chart-tip hidden"></p>
+      </div>
+
+      <div id="validation-messages" class="validation-messages hidden edit-only" role="alert"></div>
+
+      <button class="btn-secondary edit-only" id="btn-new-event">＋ 新しいイベント</button>
+      <button class="btn-primary edit-only" id="btn-calculate">精算する</button>
+
+      <div id="result-area" class="result-area hidden">
+        <div class="result-card">
+          <div class="card-title">収支バランス</div>
+          <div class="balance-list" id="balance-list"></div>
+          <div class="settlement-section">
+            <h3>精算方法</h3>
+            <div id="settlement-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
